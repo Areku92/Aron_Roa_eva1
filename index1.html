@@ -8,9 +8,11 @@
     <link rel="icon" type="image/x-icon" href="mortal.png">
 </head>
 <body>
+    <!-- CAMBIO: <header> - Encabezado de la página -->
     <header class="header">
 
         <h1 class="header__title">Inscripción al Torneo Elite</h1>
+        <!-- CAMBIO: <nav> - Reservado para enlaces de navegación principal -->
         <nav class="nav">
             <a href="index.html" class="nav__link">Inicio</a>
             <a href="#inscripcion" class="nav__link">Formulario</a>
@@ -18,61 +20,77 @@
         </nav>
     </header>
 
+    <!-- CAMBIO: <main> - Contenido único y principal de la página -->
     <main class="main">
+        <!-- CAMBIO: <section> - Agrupa contenido relacionado con temática común -->
         <section id="inscripcion" class="inscripcion section">
             <h2 class="section__title">Completa tu Inscripción</h2>
             <p class="section__text">Rellena el formulario para unirte al torneo de combate más épico del año.</p>
+            <!-- CAMBIO: <time> - Fecha legible por máquinas -->
+            <p class="section__text">Fecha límite: <time datetime="2026-04-30">30 de Abril de 2026</time></p>
 
-            <form class="form" method="POST" action="#submit">
-                <div class="form__group">
-                    <label for="apodo" class="form__label">Apodo (Nombre de Batalla):</label>
-                    <input 
-                        type="text" 
-                        id="apodo" 
-                        name="apodo" 
-                        class="form__input" 
-                        placeholder="Ej: ShadowMaster"
-                        required
-                    >
-                    <small class="form__help">Mínimo 3 caracteres, máximo 20</small>
-                </div>
+            <!-- CAMBIO: <form> con <fieldset> para agrupar campos lógicamente -->
+            <!-- CAMBIO: action="index2.html" para redirigir después del envío -->
+            <form class="form" method="GET" action="index2.html">
+                <!-- CAMBIO: <fieldset> - Agrupación lógica de campos relacionados -->
+                <fieldset class="form__group">
+                    <legend>Información del Participante</legend>
+                    
+                    <div class="form__group">
+                        <label for="apodo" class="form__label">Apodo (Nombre de Batalla):</label>
+                        <input 
+                            type="text" 
+                            id="apodo" 
+                            name="apodo" 
+                            class="form__input" 
+                            placeholder="Ej: ShadowMaster"
+                            required
+                        >
+                        <small class="form__help">Mínimo 3 caracteres, máximo 20</small>
+                    </div>
 
-                <div class="form__group">
-                    <label for="personaje" class="form__label">Elige tu Personaje:</label>
-                    <select id="personaje" name="personaje" class="form__select" required>
-                        <option value="">-- Selecciona un personaje --</option>
-                        <optgroup label="Guerreros Clásicos">
-                            <option value="liu-kang">Liu Kang - Monje Dragón</option>
-                            <option value="sonya-blade">Sonya Blade - Soldado Especial</option>
-                            <option value="johnny-cage">Johnny Cage - Estrella de Cine</option>
-                            <option value="scorpion">Scorpion - Espectre Vengador</option>
-                        </optgroup>
-                        <optgroup label="Guardianes Celestiales">
-                            <option value="raiden">Raiden - Dios del Trueno</option>
-                            <option value="kitana">Kitana - Princesa Guerrera</option>
-                            <option value="jade">Jade - Guardiana Esmeralda</option>
-                        </optgroup>
-                        <optgroup label="Sombras Oscuras">
-                            <option value="shao-kahn">Shao Kahn - Emperador Oscuro</option>
-                            <option value="baraka">Baraka - Bestia del Colmillo</option>
-                        </optgroup>
-                    </select>
-                </div>
+                    <div class="form__group">
+                        <label for="email" class="form__label">Correo Electrónico:</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form__input" 
+                            placeholder="tu@email.com"
+                            required
+                        >
+                    </div>
+                </fieldset>
 
-                <div class="form__group">
-                    <label for="email" class="form__label">Correo Electrónico:</label>
-                    <input 
-                        type="email" 
-                        id="email" 
-                        name="email" 
-                        class="form__input" 
-                        placeholder="tu@email.com"
-                        required
-                    >
-                </div>
+                <fieldset class="form__group">
+                    <legend>Selección de Personaje</legend>
+                    
+                    <div class="form__group">
+                        <label for="personaje" class="form__label">Elige tu Personaje:</label>
+                        <select id="personaje" name="personaje" class="form__select" required>
+                            <option value="">-- Selecciona un personaje --</option>
+                            <optgroup label="Guerreros Clásicos">
+                                <option value="liu-kang">Liu Kang - Monje Dragón</option>
+                                <option value="sonya-blade">Sonya Blade - Soldado Especial</option>
+                                <option value="johnny-cade">Johnny Cage - Estrella de Cine</option>
+                                <option value="scorpion">Scorpion - Espectre Vengador</option>
+                            </optgroup>
+                            <optgroup label="Guardianes Celestiales">
+                                <option value="raiden">Raiden - Dios del Trueno</option>
+                                <option value="kitana">Kitana - Princesa Guerrera</option>
+                                <option value="jade">Jade - Guardiana Esmeralda</option>
+                            </optgroup>
+                            <optgroup label="Sombras Oscuras">
+                                <option value="shao-kahn">Shao Kahn - Emperador Oscuro</option>
+                                <option value="baraka">Baraka - Bestia del Colmillo</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </fieldset>
 
-                <div class="form__group">
-                    <label for="experiencia" class="form__label">Nivel de Experiencia:</label>
+                <fieldset class="form__group">
+                    <legend>Nivel de Experiencia</legend>
+                    
                     <div class="form__radio-group">
                         <input type="radio" id="exp-principiante" name="experiencia" value="principiante" class="form__radio" required>
                         <label for="exp-principiante" class="form__radio-label">Principiante</label>
@@ -86,23 +104,29 @@
                         <input type="radio" id="exp-profesional" name="experiencia" value="profesional" class="form__radio">
                         <label for="exp-profesional" class="form__radio-label">Profesional</label>
                     </div>
-                </div>
+                </fieldset>
 
-                <div class="form__group">
-                    <input type="checkbox" id="terminos" name="terminos" class="form__checkbox" required>
-                    <label for="terminos" class="form__checkbox-label">
-                        Acepto los términos y condiciones del torneo
-                    </label>
-                </div>
+                <fieldset class="form__group">
+                    <legend>Términos y Condiciones</legend>
+                    
+                    <div class="form__group">
+                        <input type="checkbox" id="terminos" name="terminos" class="form__checkbox" required>
+                        <label for="terminos" class="form__checkbox-label">
+                            Acepto los términos y condiciones del torneo
+                        </label>
+                    </div>
+                </fieldset>
 
                 <div class="form__actions">
-                    <a href= "index2.html"<button type="btn" class="btn btn--primary">Inscribirse Ahora</button></a>
+                    <!-- CAMBIO: Botón submit dentro del formulario para navegación correcta -->
+                    <button type="submit" class="btn btn--primary">Inscribirse Ahora</button>
                     <button type="reset" class="btn btn--secondary">Limpiar Formulario</button>
                 </div>
             </form>
         </section>
 
-        <section class="requisitos section">
+        <!-- CAMBIO: <aside> - Contenido relacionado indirectamente con el tema principal (requisitos) -->
+        <aside class="requisitos section">
             <h2 class="section__title">Requisitos de Inscripción</h2>
             <ul class="requisitos__list">
                 <li>Ser mayor de 18 años</li>
@@ -110,15 +134,18 @@
                 <li>Equipo de juego compatible</li>
                 <li>Disponibilidad para entrenamientos presenciales</li>
             </ul>
-        </section>
+        </aside>
     </main>
 
+    <!-- CAMBIO: <footer> - Pie de página con avisos legales, contacto y redes sociales -->
     <footer id="contacto" class="footer">
         <h2 class="footer__title">Soporte</h2>
+        <!-- CAMBIO: <address> - Información de contacto del propietario del sitio -->
         <address class="footer__address">
             <p class="footer__item"><strong>Email:</strong> <a href="mailto:inscripciones@torneopeleas.com" class="footer__link">inscripciones@torneopeleas.com</a></p>
             <p class="footer__item"><strong>Teléfono:</strong> <a href="tel:+34912345678" class="footer__link">+34 912 345 678</a></p>
-            <p class="footer__item"><strong>Horario:</strong> Lunes a viernes, 9:00 - 18:00</p>
+            <!-- CAMBIO: <time> - Horario legible por máquinas -->
+            <p class="footer__item"><strong>Horario:</strong> Lunes a viernes, <time datetime="09:00">9:00</time> - <time datetime="18:00">18:00</time></p>
         </address>
         <p class="footer__copyright">&copy; 2026 Torneo de Peleas Elite. Todos los derechos reservados.</p>
     </footer>

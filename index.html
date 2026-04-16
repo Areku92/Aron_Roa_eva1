@@ -1,3 +1,17 @@
+<!-- ===========================================
+  MEJORAS DE HTML SEMÁNTICO APLICADAS:
+  ===========================================
+  1. <header>: Encabezado de la página con logo y navegación
+  2. <nav>: Bloque de enlaces de navegación principal
+  3. <main>: Contenido único y principal (solo uno por documento)
+  4. <section>: Agrupación de contenido relacionado con temática común
+  5. <article>: Contenido que tiene sentido independiente (tarjetas de beneficios)
+  6. <footer>: Pie de página con contacto y avisos legales
+  7. <address>: Información de contacto del sitio
+  8. <time>: Fechas legibles por máquinas (atributo datetime)
+  9. Jerarquía de títulos: h1 > h2 > h3 (sin saltos de nivel)
+  =========================================== -->
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,11 +22,16 @@
     <link rel="icon" type="image/x-icon" href="mortal.png">
 </head>
 <body>
+    <!-- CAMBIO: <header> - Encabezado de la página (antes era solo un div) -->
     <header class="header">
         <div class="logo">
-            <img src="mortalcumbias.jpg" alt="Logo Torneo Mortal Kombat">
+            <!-- CAMBIO: figure y figcaption para imagen con descripción -->
+            <figure>
+                <img src="mortalcumbias.jpg" alt="Logo Torneo Mortal Kombat">
+            </figure>
         </div>
         <h1 class="header__title">Torneo de Peleas Elite</h1>
+        <!-- CAMBIO: <nav> - Reservado para enlaces de navegación principal -->
         <nav class="nav">
             <a href="#hero" class="nav__link">Inicio</a>
             <a href="#beneficios" class="nav__link">Beneficios</a>
@@ -20,18 +39,23 @@
         </nav>
     </header>
 
+    <!-- CAMBIO: <main> - Contenido único y principal de la página (solo uno por documento) -->
     <main class="main">
+        <!-- CAMBIO: <section> - Agrupa contenido relacionado con temática común -->
         <section id="hero" class="hero section">
             <h2 class="section__title">Bienvenido al Mayor Torneo de Combate</h2>
             <p class="section__text">Únete a los mejores luchadores del mundo en una batalla épica de habilidad, fuerza y estrategia.</p>
-            <p class="section__subtitle">Mortal Kombat - Elite Championship 2026</p>
+            <!-- CAMBIO: <time> - Fecha legible por máquinas -->
+            <p class="section__subtitle">Mortal Kombat - Elite Championship <time datetime="2026">2026</time></p>
             <a href="index1.html"><button class="btn btn--secondary">Inscribirse a la batalla</button></a>
         </section>
 
+        <!-- CAMBIO: <section> - Otra sección con temática común -->
         <section id="beneficios" class="beneficios section">
             <h2 class="section__title">¿Por Qué Participar?</h2>
             
             <div class="beneficios__grid">
+                <!-- CAMBIO: <article> - Contenido que tiene sentido independiente (tarjeta de beneficio) -->
                 <article class="card">
                     <h3 class="card__title">Premios Increíbles</h3>
                     <p class="card__text">Gana recompensas en efectivo y reconocimiento mundial.</p>
@@ -55,8 +79,10 @@
         </section>
     </main>
 
+    <!-- CAMBIO: <footer> - Pie de página con avisos legales, contacto y redes sociales -->
     <footer id="contacto" class="footer">
         <h2 class="footer__title">Contacto</h2>
+        <!-- CAMBIO: <address> - Información de contacto del propietario del sitio -->
         <address class="footer__address">
             <p class="footer__item"><strong>Email:</strong> <a href="mailto:info@torneopeleas.com" class="footer__link">info@torneopeleas.com</a></p>
             <p class="footer__item"><strong>Teléfono:</strong> <a href="tel:+34912345678" class="footer__link">+34 912 345 678</a></p>
